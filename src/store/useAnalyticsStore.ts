@@ -12,11 +12,15 @@ interface AnalyticsState {
     dateRange: 'all' | 'today' | 'week' | 'month' | 'year';
   };
   
+  isMobileMenuOpen: boolean;
+  
   setTrades: (trades: AppTrade[]) => void;
   setMetrics: (metrics: PortfolioMetrics | null) => void;
   setLoading: (isLoading: boolean) => void;
   setError: (error: string | null) => void;
   setFilters: (filters: Partial<AnalyticsState['filters']>) => void;
+  setMobileMenuOpen: (isOpen: boolean) => void;
+  toggleMobileMenu: () => void;
 }
 
 export const useAnalyticsStore = create<AnalyticsState>((set) => ({
@@ -28,6 +32,7 @@ export const useAnalyticsStore = create<AnalyticsState>((set) => ({
     symbol: '',
     dateRange: 'all',
   },
+  isMobileMenuOpen: false,
 
   setTrades: (trades) => set({ trades }),
   setMetrics: (metrics) => set({ metrics }),
@@ -36,4 +41,6 @@ export const useAnalyticsStore = create<AnalyticsState>((set) => ({
   setFilters: (newFilters) => set((state) => ({ 
     filters: { ...state.filters, ...newFilters } 
   })),
+  setMobileMenuOpen: (isMobileMenuOpen) => set({ isMobileMenuOpen }),
+  toggleMobileMenu: () => set((state) => ({ isMobileMenuOpen: !state.isMobileMenuOpen })),
 }));

@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Search, Bell, Settings, Database } from 'lucide-react';
+import { Search, Bell, Settings, Database, Menu } from 'lucide-react';
 import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
 import { useAnalyticsStore } from '@/store/useAnalyticsStore';
 
 export function Header() {
-  const { trades } = useAnalyticsStore();
+  const { trades, toggleMobileMenu } = useAnalyticsStore();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -17,7 +17,13 @@ export function Header() {
   return (
     <header className="h-14 border-b border-white/5 bg-bg-secondary px-6 flex items-center justify-between sticky top-0 z-10">
       <div className="flex items-center gap-4 flex-1">
-        {/* Mobile menu trigger would go here */}
+        {/* Mobile menu trigger */}
+        <button 
+          onClick={toggleMobileMenu}
+          className="p-2 -ml-2 text-text-secondary hover:text-white md:hidden transition-colors"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
         
         {/* Search Bar */}
         <div className="relative w-full max-w-md hidden md:block">
